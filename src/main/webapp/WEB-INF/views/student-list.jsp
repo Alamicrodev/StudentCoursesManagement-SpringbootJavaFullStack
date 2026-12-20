@@ -1,41 +1,13 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
-
-<html>
-<head>
-    <title>Student List</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-<body>
-<div class="container mt-5">
-    <h2>All Students</h2>
-    <a class="btn btn-primary mb-3" href="${pageContext.request.contextPath}/students/new">Add New Student</a>
-    <a class="btn btn-primary" href="${pageContext.request.contextPath}/">Home</a>
-    <table class="table table-bordered">
-        <thead>
-        <tr>
-            <th>Name</th>
-            <th>Courses</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <c:forEach var="student" items="${students}">
-            <tr>
-                <td>${student.name}</td>
-                <td>
-                    <c:forEach var="course" items="${student.courses}" varStatus="status">
-                        ${course.title}<c:if test="${!status.last}">, </c:if>
-                    </c:forEach>
-                </td>
-                <td>
-                    <a href="${pageContext.request.contextPath}/students/edit/${student.id}" class="btn btn-warning btn-sm">Edit</a>
-                </td>
-            </tr>
-        </c:forEach>
-        </tbody>
-    </table>
-</div>
-</body>
-</html>
+<%@ include file="fragments/header.jspf" %>
+<div class="page-heading"><div><div class="eyebrow">Records</div><h1>Students</h1><p>View student records and their enrolled courses.</p></div>
+<a class="button" href="${base}/students/new">Add student</a></div>
+<div class="table-panel"><table><thead><tr><th>Student</th><th>Courses</th><th>Action</th></tr></thead><tbody>
+<c:forEach var="student" items="${students}"><tr>
+    <td class="strong"><c:out value="${student.name}" /></td>
+    <td><div class="tags"><c:forEach var="course" items="${student.courses}"><span class="tag"><c:out value="${course.title}" /></span></c:forEach>
+    <c:if test="${empty student.courses}"><span class="muted">No courses</span></c:if></div></td>
+    <td><a class="text-action" href="${base}/students/edit/${student.id}">Edit</a></td>
+</tr></c:forEach>
+<c:if test="${empty students}"><tr><td colspan="3" class="empty">No students yet. Add a student to get started.</td></tr></c:if>
+</tbody></table></div>
+<%@ include file="fragments/footer.jspf" %>

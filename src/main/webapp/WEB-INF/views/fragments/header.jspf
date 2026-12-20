@@ -1,0 +1,27 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
+<%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.functions" prefix="fn" %>
+<c:set var="base" value="${pageContext.request.contextPath}" />
+<c:set var="path" value="${pageContext.request.servletPath}" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CourseDesk | Student Course Management</title>
+    <link rel="icon" type="image/svg+xml" href="${base}/favicon.svg">
+    <link rel="stylesheet" href="${base}/style.css?v=4">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="${base}/">CourseDesk</a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="${path == '/' ? 'active' : ''}" href="${base}/">Overview</a>
+            <a class="${fn:startsWith(path, '/students') && path != '/students/joined' ? 'active' : ''}" href="${base}/students/list">Students</a>
+            <a class="${fn:startsWith(path, '/courses') ? 'active' : ''}" href="${base}/courses/list">Courses</a>
+            <a class="${path == '/students/joined' ? 'active' : ''}" href="${base}/students/joined">Enrollments</a>
+        </nav>
+    </div>
+</header>
+<main class="page">

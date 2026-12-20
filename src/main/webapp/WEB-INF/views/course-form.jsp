@@ -1,24 +1,9 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
-
-<html>
-<head>
-    <title>Course Form</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-</head>
-<body>
-<div class="container mt-5">
-    <h2>${course.id == null ? 'Add New Course' : 'Edit Course'}</h2>
-    <a class="btn btn-primary" href="${pageContext.request.contextPath}/">Home</a>
-    <form action="${pageContext.request.contextPath}/courses/save" method="post">
-        <input type="hidden" name="id" value="${course.id}"/>
-        <div class="form-group">
-            <label>Title:</label>
-            <input type="text" class="form-control" name="title" value="${course.title}" required/>
-        </div>
-        <button type="submit" class="btn btn-success">Save</button>
-    </form>
-</div>
-</body>
-</html>
+<%@ include file="fragments/header.jspf" %>
+<div class="page-heading"><div><div class="eyebrow">Catalog</div><h1>${course.id == null ? 'Add course' : 'Edit course'}</h1><p>Enter the course details below.</p></div></div>
+<form class="form-panel" action="${base}/courses/save" method="post">
+    <input type="hidden" name="id" value="${course.id}" />
+    <div class="field"><label for="title">Course title</label><input id="title" name="title" value="<c:out value='${course.title}' />" maxlength="255" required></div>
+    <div class="field"><label for="description">Description</label><textarea id="description" name="description" maxlength="255" rows="4"><c:out value="${course.description}" /></textarea></div>
+    <div class="form-actions"><button class="button" type="submit">Save course</button><a class="button secondary" href="${base}/courses/list">Cancel</a></div>
+</form>
+<%@ include file="fragments/footer.jspf" %>

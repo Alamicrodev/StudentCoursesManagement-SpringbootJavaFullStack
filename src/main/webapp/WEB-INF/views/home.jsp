@@ -1,19 +1,28 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
-
-<html>
-<head>
-    <title>Home</title>
-</head>
-<body>
-    <h1>Welcome to Student-Course App</h1>
-    <nav>
-        <a href="${pageContext.request.contextPath}/students/list">View Students</a><br>
-        <a href="${pageContext.request.contextPath}/students/new">Add Student</a><br>
-        <a href="${pageContext.request.contextPath}/courses/list">View Courses</a><br>
-        <a href="${pageContext.request.contextPath}/courses/new">Add Course</a><br>
-        <a href="${pageContext.request.contextPath}/students/joined">Student-Course Join View</a><br>
-    </nav>
-</body>
-</html>
+<%@ include file="fragments/header.jspf" %>
+<section class="hero">
+    <div class="eyebrow">Academic workspace</div>
+    <h1>Student Course Management</h1>
+    <p>Manage student records, maintain the course catalog, and review enrollments in one place.</p>
+    <a class="button button-light" href="${base}/students/list">View students</a>
+</section>
+<section class="workspace">
+    <div class="section-heading"><h2>Workspace</h2></div>
+    <div class="card-grid">
+        <a class="workspace-card" href="${base}/students/list">
+            <h3>Students</h3>
+            <p>View student records and manage their course selections.</p>
+            <span class="card-link">View students</span>
+        </a>
+        <a class="workspace-card" href="${base}/courses/list">
+            <h3>Courses</h3>
+            <p>Browse the course catalog and update course details.</p>
+            <span class="card-link">View courses</span>
+        </a>
+        <a class="workspace-card" href="${base}/students/joined">
+            <h3>Enrollments</h3>
+            <p>See which students are enrolled in each course.</p>
+            <span class="card-link">View enrollments</span>
+        </a>
+    </div>
+</section>
+<%@ include file="fragments/footer.jspf" %>

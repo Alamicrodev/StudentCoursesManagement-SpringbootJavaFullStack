@@ -1,23 +1,26 @@
 package com.example.studentcourseapp.controller;
 
-import com.example.studentcourseapp.model.Student;
 import com.example.studentcourseapp.model.Course;
-import com.example.studentcourseapp.service.StudentService;
+import com.example.studentcourseapp.model.Student;
 import com.example.studentcourseapp.service.CourseService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.example.studentcourseapp.service.StudentService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 @Controller
 @RequestMapping("/students")
 public class StudentController {
+    private final StudentService studentService;
+    private final CourseService courseService;
 
-    @Autowired
-    private StudentService studentService;
-
-    @Autowired
-    private CourseService courseService;
+    public StudentController(StudentService studentService, CourseService courseService) {
+        this.studentService = studentService;
+        this.courseService = courseService;
+    }
 
     @GetMapping("/new")
     public String showStudentForm(Model model) {
@@ -26,19 +29,28 @@ public class StudentController {
         return "student-form";
     }
 
-
     @PostMapping("/save")
-    public String saveStudent(@ModelAttribute("student") Student student, Model model) {
-    try {
-        studentService.saveStudent(student);
-        return "redirect:/students/list";
-    } catch (Exception e) {
-        model.addAttribute("error", "Failed to save student. Reason: " + e.getMessage());
-        model.addAttribute("courses", courseService.getAllCourses());
-        return "student-form";
+    public String saveStudent(@ModelAttribute("student") Student submitted,
+                              @RequestParam(required = false) List<Long> courseIds, Model model) {
+        try {
+            Student student = submitted.getId() == null ? submitted :
+                studentService.getStudentById(submitted.getId()).orElseThrow(() -> new IllegalArgumentException("Student not found"));
+            student.setName(submitted.getName());
+            Set<Course> courses = new HashSet<>();
+            if (courseIds != null) {
+                for (Long id : courseIds) {
+                    courses.add(courseService.getCourseById(id).orElseThrow(() -> new IllegalArgumentException("Course not found")));
+                }
+            }
+            student.setCourses(courses);
+            studentService.saveStudent(student);
+            return "redirect:/students/list";
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("courses", courseService.getAllCourses());
+            return "student-form";
+        }
     }
-    }
-    
 
     @GetMapping("/list")
     public String listStudents(Model model) {
@@ -48,8 +60,7 @@ public class StudentController {
 
     @GetMapping("/edit/{id}")
     public String editStudent(@PathVariable Long id, Model model) {
-        Student student = studentService.getStudentById(id).orElseThrow(() -> new RuntimeException("Student not found"));
-        model.addAttribute("student", student);
+        model.addAttribute("student", studentService.getStudentById(id).orElseThrow(() -> new IllegalArgumentException("Student not found")));
         model.addAttribute("courses", courseService.getAllCourses());
         return "student-form";
     }
@@ -60,4 +71,3 @@ public class StudentController {
         return "student-course-join";
     }
 }
-
